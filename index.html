@@ -23,12 +23,12 @@ function el(t,x){const e=document.createElement(t);if(x)e.textContent=x;return e
 function list(){const v=+sel.value||0;sel.innerHTML="";L.forEach((l,i)=>{const o=el("option",(done.includes(i)?"✅ ":"")+l.n);o.value=i;sel.append(o)});sel.value=v;side();$("prog").textContent="เรียนจบแล้ว "+done.length+" / "+L.length+" วัน"}
 function side(){const n=$("side"),top=n.scrollTop;n.innerHTML="";const c=el("button","✕ ปิด");c.onclick=()=>n.classList.remove("open");if(innerWidth<850)n.append(c);
 L.forEach((l,i)=>{if(i%5==0)n.append(el("h3",W[i/5].t));const b=el("button",(done.includes(i)?"✅ ":"")+"วันที่ "+(i%5+1));if(i==+sel.value)b.className="on";b.onclick=()=>{sel.value=i;sel.onchange();n.classList.remove("open");scrollTo(0,0)};n.append(b)});n.scrollTop=top}
-function say(t){if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}
+function say(t){if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u);const u2=new SpeechSynthesisUtterance(t);u2.lang=u.lang;u2.rate=u.rate;speechSynthesis.speak(u2)}
 const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-function show(){const i=+sel.value,w=L[i].w;$("words").innerHTML="";w.forEach(([e,t,p])=>{const r=el("div");r.className="row";const s=el("span",e+" ("+p+") = "+t),b=el("button","🔊");b.onclick=()=>say(e);r.append(s,b);$("words").append(r)});quiz(i,mix(w),0,0)}
+function show(){const i=+sel.value,w=L[i].w;$("words").innerHTML="";w.forEach(([e,t,p])=>{const r=el("div");r.className="row";const s=el("span",e.toUpperCase()+" - อ่านว่า "+p+" = "+t),b=el("button","🔊");b.onclick=()=>say(e);r.append(s,b);$("words").append(r)});quiz(i,mix(w),0,0)}
 function quiz(i,order,n,score){const q=$("quiz");q.innerHTML="";
 if(n==order.length){q.append(el("p","ได้ "+score+" / "+n));if(score>=4){if(!done.includes(i))done.push(i);try{localStorage.setItem("done",JSON.stringify(done))}catch(e){}list();q.append(el("p","ผ่านแล้ว!"))}const b=el("button","ทำอีกครั้ง");b.onclick=()=>quiz(i,mix(order),0,0);q.append(b);return}
-const [e,t,p]=order[n];const h=el("button","🔊 ฟังอีกครั้ง");h.onclick=()=>say(e);q.append(el("p",e+" แปลว่าอะไร"),el("p","คำอ่าน: "+p),h);if(!q.hidden)say(e);
+const [e,t,p]=order[n];const h=el("button","🔊 ฟังอีกครั้ง");h.onclick=()=>say(e);q.append(el("p",e.toUpperCase()+" - อ่านว่า "+p),el("p","แปลว่าอะไร"),h);if(!q.hidden)say(e);
 const others=mix(L[i].w.filter(x=>x[0]!=e)).slice(0,2).map(x=>x[1]);let locked=false;
 mix([t,...others]).forEach(c=>{const b=el("button",c);b.onclick=()=>{if(locked)return;locked=true;b.className=c==t?"ok":"bad";[...q.querySelectorAll("button")].find(x=>x.textContent==t).className="ok";setTimeout(()=>{if(+sel.value==i)quiz(i,order,n+1,score+(c==t))},900)};q.append(b)})}
 function mode(t){$("words").hidden=t;$("quiz").hidden=!t;$("start").hidden=t;$("back").hidden=!t}
