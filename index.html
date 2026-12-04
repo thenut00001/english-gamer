@@ -11,7 +11,7 @@ select{width:100%}.row{display:flex;justify-content:space-between;align-items:ce
 @media(min-width:850px){#side{transform:none;visibility:visible}#menu{display:none}body{margin-left:max(266px,calc(50% - 280px))}}
 </style></head><body>
 <nav id="side" aria-label="หัวข้อบทเรียน"></nav><button id="menu">☰ หัวข้อ</button>
-<h1>อังกฤษสายเกม 4 สัปดาห์</h1><p id="prog"></p><h2 id="title"></h2><select id="sel" aria-label="เลือกบทเรียน"></select>
+<h1>อังกฤษสายเกม 4 สัปดาห์</h1><p id="prog"></p><h2 id="title"></h2><button id="all">🔊 ฟังทั้งบท</button><select id="sel" aria-label="เลือกบทเรียน"></select>
 <div class="row"><button class="prev">◀ บทก่อน</button><button class="next">บทถัดไป ▶</button></div><div id="words"></div><h2>ทดสอบ</h2><button id="start">เริ่มทดสอบ (ซ่อนคำตอบ)</button> <button id="back" hidden>กลับไปดูคำศัพท์</button><div id="quiz" class="q" hidden></div>
 <div class="row"><button class="prev">◀ บทก่อน</button><button class="next">บทถัดไป ▶</button></div>
 <script>
@@ -24,6 +24,7 @@ function list(){const v=+sel.value||0;sel.innerHTML="";L.forEach((l,i)=>{const o
 function side(){const n=$("side"),top=n.scrollTop;n.innerHTML="";const c=el("button","✕ ปิด");c.onclick=()=>n.classList.remove("open");if(innerWidth<850)n.append(c);
 L.forEach((l,i)=>{if(i%5==0)n.append(el("h3",W[i/5].t));const b=el("button",(done.includes(i)?"✅ ":"")+"วันที่ "+(i%5+1));if(i==+sel.value)b.className="on";b.onclick=()=>{sel.value=i;sel.onchange();n.classList.remove("open");scrollTo(0,0)};n.append(b)});n.scrollTop=top}
 function say(t){if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u);const u2=new SpeechSynthesisUtterance(t);u2.lang=u.lang;u2.rate=u.rate;speechSynthesis.speak(u2)}
+function sayAll(a){if(!window.speechSynthesis)return;speechSynthesis.cancel();a.forEach(t=>{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.8;speechSynthesis.speak(u)})}
 const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 function show(){const i=+sel.value,w=L[i].w;$("words").innerHTML="";w.forEach(([e,t,p])=>{const r=el("div");r.className="row";const s=el("span",e.toUpperCase()+" - อ่านว่า "+p+" = "+t),b=el("button","🔊");b.onclick=()=>say(e);r.append(s,b);$("words").append(r)});quiz(i,mix(w),0,0)}
 function quiz(i,order,n,score){const q=$("quiz");q.innerHTML="";
@@ -34,9 +35,10 @@ mix([t,...others]).forEach(c=>{const b=el("button",c);b.onclick=()=>{if(locked)r
 function mode(t){$("words").hidden=t;$("quiz").hidden=!t;$("start").hidden=t;$("back").hidden=!t}
 $("start").onclick=()=>{const i=+sel.value;mode(true);quiz(i,mix(L[i].w),0,0)};$("back").onclick=()=>mode(false);
 function nav(){side();$("title").textContent=L[+sel.value].n;const i=+sel.value;document.querySelectorAll(".prev").forEach(b=>b.disabled=i==0);document.querySelectorAll(".next").forEach(b=>b.disabled=i==L.length-1)}
-sel.onchange=()=>{mode(false);show();nav()};
+sel.onchange=()=>{mode(false);show();nav();sayAll(L[+sel.value].w.map(x=>x[0]))};
 function step(n){sel.value=Math.min(L.length-1,Math.max(0,+sel.value+n));sel.onchange();sel.scrollIntoView()}
 document.querySelectorAll(".prev").forEach(b=>b.onclick=()=>step(-1));document.querySelectorAll(".next").forEach(b=>b.onclick=()=>step(1));
+$("all").onclick=()=>sayAll(L[+sel.value].w.map(x=>x[0]));
 $("menu").onclick=()=>$("side").classList.add("open");
 list();show();nav();
 </script></body></html>
