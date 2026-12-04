@@ -3,12 +3,13 @@
 <title>อังกฤษสายเกม 4 สัปดาห์</title>
 <style>
 body{font-family:system-ui,sans-serif;background:#14121f;color:#f2f0fa;margin:0 auto;max-width:560px;padding:16px}
-h1{font-size:1.4rem}button,select{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid #4b4570;background:#241f3a;color:inherit}
+h1{font-size:1.4rem}button:disabled{opacity:.4}button,select{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid #4b4570;background:#241f3a;color:inherit}
 select{width:100%}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#1e1a30;padding:10px 12px;margin:8px 0;border-radius:10px}
 .q button{display:block;width:100%;margin:6px 0}.ok{background:#1f6b45!important}.bad{background:#8a2c3b!important}
 </style></head><body>
 <h1>อังกฤษสายเกม 4 สัปดาห์</h1><p id="prog"></p><select id="sel" aria-label="เลือกบทเรียน"></select>
-<div id="words"></div><h2>ทดสอบ</h2><button id="start">เริ่มทดสอบ (ซ่อนคำตอบ)</button> <button id="back" hidden>กลับไปดูคำศัพท์</button><div id="quiz" class="q" hidden></div>
+<div class="row"><button class="prev">◀ บทก่อน</button><button class="next">บทถัดไป ▶</button></div><div id="words"></div><h2>ทดสอบ</h2><button id="start">เริ่มทดสอบ (ซ่อนคำตอบ)</button> <button id="back" hidden>กลับไปดูคำศัพท์</button><div id="quiz" class="q" hidden></div>
+<div class="row"><button class="prev">◀ บทก่อน</button><button class="next">บทถัดไป ▶</button></div>
 <script>
 const W=[{"t": "สัปดาห์ 1: คำสั่งภารกิจ", "d": [[["go", "ไป"], ["stop", "หยุด"], ["wait", "รอ"], ["come", "มา"], ["here", "ที่นี่"]], [["run", "วิ่ง"], ["car", "รถ"], ["cops", "ตำรวจ"], ["drive", "ขับรถ"], ["follow", "ตาม"]], [["help", "ช่วย"], ["money", "เงิน"], ["where", "ที่ไหน"], ["take", "เอาไป"], ["give", "ให้"]], [["find", "หา"], ["get", "เอามา"], ["leave", "ออกไป"], ["enter", "เข้าไป"], ["escape", "หนี"]], [["shoot", "ยิง"], ["hide", "ซ่อน"], ["call", "โทร"], ["drop", "วางลง"], ["pick up", "หยิบ หรือ ไปรับ"]]]}, {"t": "สัปดาห์ 2: คุยกัน", "d": [[["I", "ฉัน"], ["you", "คุณ"], ["he", "เขา (ผู้ชาย)"], ["she", "เธอ (ผู้หญิง)"], ["we", "พวกเรา"]], [["what", "อะไร"], ["who", "ใคร"], ["why", "ทำไม"], ["when", "เมื่อไร"], ["how", "อย่างไร"]], [["yes", "ใช่"], ["no", "ไม่"], ["okay", "ตกลง"], ["sorry", "ขอโทษ"], ["thanks", "ขอบคุณ"]], [["need", "ต้องการ"], ["want", "อยาก"], ["know", "รู้"], ["think", "คิด"], ["see", "เห็น"]], [["friend", "เพื่อน"], ["boss", "หัวหน้า"], ["man", "ผู้ชาย"], ["woman", "ผู้หญิง"], ["family", "ครอบครัว"]]]}, {"t": "สัปดาห์ 3: ภาษาพูด", "d": [[["gonna", "กำลังจะ"], ["wanna", "อยาก"], ["gotta", "ต้อง"], ["ain't", "ไม่ใช่"], ["kinda", "ประมาณว่า"]], [["yeah", "เออ ใช่"], ["nah", "ไม่อะ"], ["dude", "เพื่อน (เรียกกันเอง)"], ["cool", "เจ๋ง หรือ โอเค"], ["chill", "ใจเย็น"]], [["let's go", "ไปกันเถอะ"], ["hold on", "เดี๋ยวก่อน"], ["hurry up", "เร็วเข้า"], ["watch out", "ระวัง"], ["shut up", "หุบปาก (หยาบ)"]], [["deal", "ข้อตกลง"], ["job", "งาน"], ["cash", "เงินสด"], ["gun", "ปืน"], ["trouble", "ปัญหา"]], [["for real", "จริงดิ"], ["my bad", "ความผิดฉันเอง"], ["no way", "ไม่มีทาง"], ["what's up", "ว่าไง"], ["take it easy", "ใจเย็น ๆ"]]]}, {"t": "สัปดาห์ 4: อดีตและอนาคต", "d": [[["was", "เคยเป็น"], ["did", "ได้ทำ"], ["went", "ไปแล้ว"], ["got", "ได้มาแล้ว"], ["saw", "เห็นแล้ว"]], [["will", "จะ"], ["going to", "กำลังจะ"], ["can", "ทำได้"], ["can't", "ทำไม่ได้"], ["should", "ควร"]], [["now", "ตอนนี้"], ["later", "ทีหลัง"], ["before", "ก่อน"], ["after", "หลังจาก"], ["tonight", "คืนนี้"]], [["yesterday", "เมื่อวาน"], ["today", "วันนี้"], ["tomorrow", "พรุ่งนี้"], ["again", "อีกครั้ง"], ["never", "ไม่เคย"]], [["start", "เริ่ม"], ["finish", "เสร็จ"], ["win", "ชนะ"], ["lose", "แพ้ หรือ ทำหาย"], ["try", "ลอง"]]]}];
 const L=W.flatMap(w=>w.d.map((d,i)=>({n:w.t+" · วันที่ "+(i+1),w:d})));
@@ -26,5 +27,9 @@ const others=mix(L[i].w.filter(x=>x[0]!=e)).slice(0,2).map(x=>x[1]);let locked=f
 mix([t,...others]).forEach(c=>{const b=el("button",c);b.onclick=()=>{if(locked)return;locked=true;b.className=c==t?"ok":"bad";[...q.querySelectorAll("button")].find(x=>x.textContent==t).className="ok";setTimeout(()=>{if(+sel.value==i)quiz(i,order,n+1,score+(c==t))},900)};q.append(b)})}
 function mode(t){$("words").hidden=t;$("quiz").hidden=!t;$("start").hidden=t;$("back").hidden=!t}
 $("start").onclick=()=>{const i=+sel.value;mode(true);quiz(i,mix(L[i].w),0,0)};$("back").onclick=()=>mode(false);
-sel.onchange=()=>{mode(false);show()};list();show();
+function nav(){const i=+sel.value;document.querySelectorAll(".prev").forEach(b=>b.disabled=i==0);document.querySelectorAll(".next").forEach(b=>b.disabled=i==L.length-1)}
+sel.onchange=()=>{mode(false);show();nav()};
+function step(n){sel.value=Math.min(L.length-1,Math.max(0,+sel.value+n));sel.onchange();sel.scrollIntoView()}
+document.querySelectorAll(".prev").forEach(b=>b.onclick=()=>step(-1));document.querySelectorAll(".next").forEach(b=>b.onclick=()=>step(1));
+list();show();nav();
 </script></body></html>
